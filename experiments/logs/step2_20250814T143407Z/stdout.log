@@ -1,0 +1,270 @@
+2025-08-14 22:34:10,028 - nmf_localizer.pipeline.full_pipeline - INFO - NMF Localization Pipeline initialized
+2025-08-14 22:34:10,028 - nmf_localizer.pipeline.full_pipeline - INFO - Device: cpu
+2025-08-14 22:34:10,028 - nmf_localizer.pipeline.full_pipeline - INFO - Beta: 0.0
+2025-08-14 22:34:10,028 - nmf_localizer.core.transfer_functions - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 22:34:10,034 - nmf_localizer.core.transfer_functions - INFO - Loaded transfer functions: H shape torch.Size([65, 17])
+2025-08-14 22:34:10,035 - nmf_localizer.core.transfer_functions - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 22:34:10,036 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 22:34:10,036 - nmf_localizer.core.data_processor - INFO - === Speech Data Preparation ===
+2025-08-14 22:34:10,036 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 22:34:10,036 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 22:34:10,037 - nmf_localizer.core.data_processor - INFO - First file shape in angle_90: (49920,)
+2025-08-14 22:34:10,038 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 22:34:10,041 - nmf_localizer.core.data_processor - INFO - First real spectrogram shape: (1025, 99)
+2025-08-14 22:34:10,041 - nmf_localizer.core.data_processor - INFO - Time frames: 99, duration: 3.14s
+2025-08-14 22:34:10,046 - nmf_localizer.core.data_processor - INFO - 90° Speaker concatenated shape: (65, 297)
+2025-08-14 22:34:10,047 - nmf_localizer.core.data_processor - INFO - Loading REAL audio test data from: /Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data
+2025-08-14 22:34:10,047 - nmf_localizer.core.data_processor - INFO - Found 17 angle directories
+2025-08-14 22:34:10,081 - nmf_localizer.core.data_processor - INFO - Successfully loaded 17 REAL test examples
+2025-08-14 22:34:10,081 - nmf_localizer.core.data_processor - INFO - Example dimensions: torch.Size([129, 196])
+2025-08-14 22:34:10,081 - nmf_localizer.core.data_processor - INFO - Angle range: 30 - 150
+2025-08-14 22:34:10,081 - nmf_localizer.pipeline.full_pipeline - INFO - === USM Training ===
+2025-08-14 22:34:10,081 - nmf_localizer.pipeline.full_pipeline - INFO - Speakers: 1
+2025-08-14 22:34:10,081 - nmf_localizer.pipeline.full_pipeline - INFO - Beta divergence: 0.0
+2025-08-14 22:34:10,081 - nmf_localizer.core.usm_trainer - INFO - Training USM with 1 speakers...
+2025-08-14 22:34:10,081 - nmf_localizer.core.usm_trainer - INFO - Frequency dimension: 65
+2025-08-14 22:34:10,081 - nmf_localizer.core.usm_trainer - INFO - Atoms per speaker: 50
+
+Training speakers:   0%|          | 0/1 [00:00<?, ?it/s]2025-08-14 22:34:10,098 - nmf_localizer.core.usm_trainer - INFO - Training speaker model: input shape torch.Size([65, 297])
+2025-08-14 22:34:10,098 - nmf_localizer.core.usm_trainer - INFO - NMF fitting: V shape torch.Size([65, 297]), n_components 50
+2025-08-14 22:34:10,125 - nmf_localizer.core.usm_trainer - INFO - NMF converged at iteration 16
+2025-08-14 22:34:10,127 - nmf_localizer.core.usm_trainer - INFO - NMF completed: 17 iterations, final loss: 1224494848.000000
+2025-08-14 22:34:10,127 - nmf_localizer.core.usm_trainer - INFO - Speaker 0: W shape torch.Size([65, 50]), loss 1224494848.000000
+
+Training speakers: 100%|██████████| 1/1 [00:00<00:00, 34.46it/s]
+2025-08-14 22:34:10,128 - nmf_localizer.core.usm_trainer - INFO - USM training complete: 65 frequencies x 50 atoms
+2025-08-14 22:34:10,128 - nmf_localizer.pipeline.full_pipeline - INFO - USM training complete in 0.0s
+2025-08-14 22:34:10,128 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary shape: torch.Size([65, 50])
+2025-08-14 22:34:10,128 - nmf_localizer.pipeline.full_pipeline - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 22:34:10,128 - nmf_localizer.core.transfer_functions - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 22:34:10,129 - nmf_localizer.core.transfer_functions - INFO - Loaded transfer functions: H shape torch.Size([65, 17])
+2025-08-14 22:34:10,129 - nmf_localizer.core.transfer_functions - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - No frequency information available, using raw transfer functions
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions loaded: torch.Size([65, 17])
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - === Localizer Training ===
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary: torch.Size([65, 50])
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions: torch.Size([65, 17])
+2025-08-14 22:34:10,129 - nmf_localizer.pipeline.full_pipeline - INFO - Angles: torch.Size([17])
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - Loaded source dictionary W: torch.Size([65, 50])
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - Updated n_freq=65, n_components=50
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - Loaded transfer functions H: torch.Size([65, 17])
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - Updated n_directions=17
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - Loaded actual angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - === Constructing Mixing Matrix A ===
+2025-08-14 22:34:10,129 - nmf_localizer.core.localizer - INFO - W shape: torch.Size([65, 50]), H shape: torch.Size([65, 17])
+2025-08-14 22:34:10,132 - nmf_localizer.core.localizer - INFO - H_d_diag shape: torch.Size([65, 65])
+2025-08-14 22:34:10,132 - nmf_localizer.core.localizer - INFO - A_d (block 0) shape: torch.Size([65, 50])
+2025-08-14 22:34:10,133 - nmf_localizer.core.localizer - INFO - Final A matrix shape: torch.Size([65, 850]) (expected: 65 x 850)
+2025-08-14 22:34:10,133 - nmf_localizer.pipeline.full_pipeline - INFO - Localizer training complete
+2025-08-14 22:34:10,133 - nmf_localizer.pipeline.full_pipeline - INFO - Mixing matrix A: torch.Size([65, 850])
+2025-08-14 22:34:10,133 - nmf_localizer.pipeline.full_pipeline - INFO - === Evaluation ===
+2025-08-14 22:34:10,133 - nmf_localizer.pipeline.full_pipeline - INFO - Test examples: 17
+2025-08-14 22:34:10,133 - nmf_localizer.pipeline.full_pipeline - INFO - Target sources: 1
+2025-08-14 22:34:10,133 - nmf_localizer.core.evaluator - INFO - Evaluating localization performance on 17 examples
+2025-08-14 22:34:10,133 - nmf_localizer.core.evaluator - INFO - Target sources: 1
+
+Evaluating:   0%|          | 0/17 [00:00<?, ?it/s]2025-08-14 22:34:10,133 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,133 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,133 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,137 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000074, max=0.029385
+2025-08-14 22:34:10,294 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 542486.437500
+2025-08-14 22:34:10,294 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:10,294 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:10,294 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.002047
+2025-08-14 22:34:10,294 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:10,299 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:   6%|▌         | 1/17 [00:00<00:02,  6.04it/s]2025-08-14 22:34:10,299 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,299 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,299 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,300 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000056, max=0.026664
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - NMF converged at iteration 83
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Factorization complete: 84 iterations, final loss: 544921.562500
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  12%|█▏        | 2/17 [00:00<00:02,  6.23it/s]2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,456 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,457 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000031, max=0.023518
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 637427.375000
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  18%|█▊        | 3/17 [00:00<00:02,  5.88it/s]2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,637 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,638 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000084, max=0.024592
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - NMF converged at iteration 82
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Factorization complete: 83 iterations, final loss: 656689.625000
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  24%|██▎       | 4/17 [00:00<00:02,  6.20it/s]2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,785 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,786 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000081, max=0.022464
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - NMF converged at iteration 91
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - Factorization complete: 92 iterations, final loss: 639342.750000
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:10,959 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  29%|██▉       | 5/17 [00:00<00:01,  6.02it/s]2025-08-14 22:34:10,960 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:10,960 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:10,960 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:10,960 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000046, max=0.018958
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 610487.812500
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  35%|███▌      | 6/17 [00:01<00:02,  5.39it/s]2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:11,183 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:11,186 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000025, max=0.022639
+2025-08-14 22:34:11,397 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 599585.812500
+2025-08-14 22:34:11,397 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:11,397 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  41%|████      | 7/17 [00:01<00:01,  5.13it/s]2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:11,398 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:11,399 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000051, max=0.020141
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 666773.000000
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  47%|████▋     | 8/17 [00:01<00:01,  5.22it/s]2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:11,582 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:11,583 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000030, max=0.020075
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 647906.000000
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  53%|█████▎    | 9/17 [00:01<00:01,  5.52it/s]2025-08-14 22:34:11,740 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:11,741 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:11,741 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:11,741 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000035, max=0.017881
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 779863.812500
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:11,920 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  59%|█████▉    | 10/17 [00:01<00:01,  5.53it/s]2025-08-14 22:34:11,921 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:11,921 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:11,921 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:11,923 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000035, max=0.018195
+2025-08-14 22:34:12,133 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 705700.187500
+2025-08-14 22:34:12,133 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,133 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,133 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:12,133 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,134 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  65%|██████▍   | 11/17 [00:02<00:01,  5.24it/s]2025-08-14 22:34:12,134 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,134 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,134 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:12,135 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000027, max=0.018920
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - NMF converged at iteration 78
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - Factorization complete: 79 iterations, final loss: 628654.500000
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:12,262 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,263 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  71%|███████   | 12/17 [00:02<00:00,  5.81it/s]2025-08-14 22:34:12,263 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,263 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,263 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:12,263 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000027, max=0.028499
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - NMF converged at iteration 89
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Factorization complete: 90 iterations, final loss: 635090.812500
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  76%|███████▋  | 13/17 [00:02<00:00,  5.89it/s]2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,427 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:12,428 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000035, max=0.024617
+2025-08-14 22:34:12,627 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 648814.687500
+2025-08-14 22:34:12,627 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000253
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  82%|████████▏ | 14/17 [00:02<00:00,  5.59it/s]2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,628 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:12,629 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000084, max=0.034613
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 440053.437500
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.003453
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  88%|████████▊ | 15/17 [00:02<00:00,  5.78it/s]2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,786 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:12,787 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000038, max=0.025627
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 565131.750000
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000098
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:12,998 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating:  94%|█████████▍| 16/17 [00:02<00:00,  5.41it/s]2025-08-14 22:34:12,999 - nmf_localizer.core.localizer - INFO - === NMF Factorization ===
+2025-08-14 22:34:12,999 - nmf_localizer.core.localizer - INFO - Input Y shape: torch.Size([65, 196])
+2025-08-14 22:34:12,999 - nmf_localizer.core.localizer - INFO - A shape: torch.Size([65, 850])
+2025-08-14 22:34:13,000 - nmf_localizer.core.localizer - INFO - X initialized: shape=torch.Size([850, 196]), min=0.000079, max=0.028199
+2025-08-14 22:34:13,176 - nmf_localizer.core.localizer - INFO - Factorization complete: 100 iterations, final loss: 433854.562500
+2025-08-14 22:34:13,176 - nmf_localizer.core.localizer - INFO - === Computing Group Norms ===
+2025-08-14 22:34:13,176 - nmf_localizer.core.localizer - INFO - Group 0: indices [0:50], norm: 0.000098
+2025-08-14 22:34:13,176 - nmf_localizer.core.localizer - INFO - Group 1: indices [50:100], norm: 0.000965
+2025-08-14 22:34:13,176 - nmf_localizer.core.localizer - INFO - Group 2: indices [100:150], norm: 0.000098
+2025-08-14 22:34:13,177 - nmf_localizer.core.localizer - INFO - Localization result: [140.0] degrees
+
+Evaluating: 100%|██████████| 17/17 [00:03<00:00,  5.47it/s]
+Evaluating: 100%|██████████| 17/17 [00:03<00:00,  5.59it/s]
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - === Evaluation Results ===
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - Overall accuracy: 17.6%
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - Mean error: 3.3°
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - Per-source accuracy: 17.6%
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - Success rate: 100.0%
+2025-08-14 22:34:13,178 - nmf_localizer.core.evaluator - INFO - Mean processing time: 178.9ms
+2025-08-14 22:34:13,179 - nmf_localizer.core.evaluator - INFO - Evaluation results saved to: results/readme_step2/run_20250814T143407Z/evaluation/evaluation_results.pth
+2025-08-14 22:34:13,179 - nmf_localizer.pipeline.full_pipeline - INFO - Results saved to: results/readme_step2/run_20250814T143407Z/evaluation
+JSON_RESULT_START
+{"accuracy": 17.647058823529413, "mean_error": 3.3333333333333335, "median_error": 5.0, "std_error": 2.3570226039551585, "per_source_accuracy": 17.647058823529413, "mean_processing_time": 0.1788964552037856, "total_processing_time": 3.0412397384643555, "n_evaluated": 17, "n_failed": 0, "n_total": 17, "success_rate": 100.0, "per_angle_analysis": {"100": {"accuracy": 0.0, "mean_error": 40.0, "correct": 0, "total": 1}, "105": {"accuracy": 0.0, "mean_error": 35.0, "correct": 0, "total": 1}, "110": {"accuracy": 0.0, "mean_error": 30.0, "correct": 0, "total": 1}, "115": {"accuracy": 0.0, "mean_error": 25.0, "correct": 0, "total": 1}, "120": {"accuracy": 0.0, "mean_error": 20.0, "correct": 0, "total": 1}, "125": {"accuracy": 0.0, "mean_error": 15.0, "correct": 0, "total": 1}, "130": {"accuracy": 0.0, "mean_error": 10.0, "correct": 0, "total": 1}, "135": {"accuracy": 100.0, "mean_error": 5.0, "correct": 1, "total": 1}, "140": {"accuracy": 100.0, "mean_error": 0.0, "correct": 1, "total": 1}, "145": {"accuracy": 100.0, "mean_error": 5.0, "correct": 1, "total": 1}, "150": {"accuracy": 0.0, "mean_error": 10.0, "correct": 0, "total": 1}, "30": {"accuracy": 0.0, "mean_error": 110.0, "correct": 0, "total": 1}, "45": {"accuracy": 0.0, "mean_error": 95.0, "correct": 0, "total": 1}, "80": {"accuracy": 0.0, "mean_error": 60.0, "correct": 0, "total": 1}, "85": {"accuracy": 0.0, "mean_error": 55.0, "correct": 0, "total": 1}, "90": {"accuracy": 0.0, "mean_error": 50.0, "correct": 0, "total": 1}, "95": {"accuracy": 0.0, "mean_error": 45.0, "correct": 0, "total": 1}}, "failed_examples": [], "tolerance_degrees": 5.0, "n_sources": 1}
+JSON_RESULT_END

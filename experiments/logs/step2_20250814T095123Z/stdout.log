@@ -1,0 +1,132 @@
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - NMF Localization Pipeline initialized
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Device: cpu
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Beta: 0.0
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - ============================================================
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - STARTING FULL NMF LOCALIZATION EXPERIMENT
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - ============================================================
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Data root: dummy
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Output directory: results/readme_step2/run_20250814T095123Z
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Configuration: {'sample_rate': 16000, 'n_fft': 2048, 'hop_length': 512, 'win_length': 2048, 'window': 'hann', 'freq_min': None, 'freq_max': None, 'beta': 0.0, 'lambda_group': 20.0, 'gamma_sparse': 1.0, 'max_iter': 100, 'tolerance': 0.0001, 'epsilon': 1e-08, 'normalize_blocks': False, 'n_atoms_per_speaker': 50, 'usm_sparsity_weight': 0.1, 'usm_max_iter': 200, 'tf_method': 'improved', 'n_files_per_angle': 50, 'use_90deg_reference': True, 'apply_contrast_enhancement': True, 'n_speakers': 10, 'n_files_per_speaker': 20, 'use_90deg_only': True, 'speech_data_root': None, 'tolerance_degrees': 5.0, 'n_test_examples': 100, 'device': 'cpu'}
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - 
+--- STAGE 1: DATA PREPARATION ---
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Using pre-computed transfer functions from: tf_noise.pth
+2025-08-14 17:51:25,317 - nmf_localizer.pipeline.full_pipeline - INFO - Processing speech data from: /Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data
+2025-08-14 17:51:25,317 - nmf_localizer.core.data_processor - INFO - Processing dataset from: /Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data
+2025-08-14 17:51:25,317 - nmf_localizer.core.data_processor - INFO - Using same path for transfer functions and speech data
+2025-08-14 17:51:25,317 - nmf_localizer.core.data_processor - INFO - Estimating transfer functions...
+2025-08-14 17:51:25,317 - nmf_localizer.core.data_processor - INFO - Found 17 angle folders
+2025-08-14 17:51:25,318 - nmf_localizer.core.data_processor - INFO - Sample data shape: (49920,)
+2025-08-14 17:51:25,318 - nmf_localizer.core.data_processor - INFO - Number of angle folders: 17
+2025-08-14 17:51:25,318 - nmf_localizer.core.data_processor - INFO - Estimating transfer functions using improved method...
+2025-08-14 17:51:25,318 - nmf_localizer.core.data_processor - INFO - Expected freq bins: 1025
+
+  0%|          | 0/17 [00:00<?, ?it/s]2025-08-14 17:51:25,335 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_30
+2025-08-14 17:51:25,336 - nmf_localizer.core.data_processor - INFO - First file shape in angle_30: (49920,)
+2025-08-14 17:51:25,340 - nmf_localizer.core.data_processor - INFO - Frequency array shape: 1025, range: 0.0 - 8000.0 Hz
+2025-08-14 17:51:25,340 - nmf_localizer.core.data_processor - INFO - Magnitude response shape for angle 0: 1025
+2025-08-14 17:51:25,346 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_45
+2025-08-14 17:51:25,346 - nmf_localizer.core.data_processor - INFO - First file shape in angle_45: (49920,)
+2025-08-14 17:51:25,352 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_80
+2025-08-14 17:51:25,353 - nmf_localizer.core.data_processor - INFO - First file shape in angle_80: (49920,)
+2025-08-14 17:51:25,362 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_85
+2025-08-14 17:51:25,363 - nmf_localizer.core.data_processor - INFO - First file shape in angle_85: (49920,)
+2025-08-14 17:51:25,368 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 17:51:25,369 - nmf_localizer.core.data_processor - INFO - First file shape in angle_90: (49920,)
+2025-08-14 17:51:25,375 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_95
+2025-08-14 17:51:25,375 - nmf_localizer.core.data_processor - INFO - First file shape in angle_95: (49920,)
+2025-08-14 17:51:25,381 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_100
+2025-08-14 17:51:25,382 - nmf_localizer.core.data_processor - INFO - First file shape in angle_100: (49920,)
+2025-08-14 17:51:25,388 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_105
+2025-08-14 17:51:25,389 - nmf_localizer.core.data_processor - INFO - First file shape in angle_105: (49920,)
+2025-08-14 17:51:25,396 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_110
+2025-08-14 17:51:25,397 - nmf_localizer.core.data_processor - INFO - First file shape in angle_110: (49920,)
+2025-08-14 17:51:25,403 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_115
+2025-08-14 17:51:25,404 - nmf_localizer.core.data_processor - INFO - First file shape in angle_115: (49920,)
+2025-08-14 17:51:25,409 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_120
+2025-08-14 17:51:25,410 - nmf_localizer.core.data_processor - INFO - First file shape in angle_120: (49920,)
+2025-08-14 17:51:25,415 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_125
+2025-08-14 17:51:25,416 - nmf_localizer.core.data_processor - INFO - First file shape in angle_125: (49920,)
+2025-08-14 17:51:25,424 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_130
+2025-08-14 17:51:25,424 - nmf_localizer.core.data_processor - INFO - First file shape in angle_130: (49920,)
+2025-08-14 17:51:25,430 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_135
+2025-08-14 17:51:25,430 - nmf_localizer.core.data_processor - INFO - First file shape in angle_135: (49920,)
+
+ 82%|████████▏ | 14/17 [00:00<00:00, 138.69it/s]2025-08-14 17:51:25,436 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_140
+2025-08-14 17:51:25,437 - nmf_localizer.core.data_processor - INFO - First file shape in angle_140: (49920,)
+2025-08-14 17:51:25,443 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_145
+2025-08-14 17:51:25,443 - nmf_localizer.core.data_processor - INFO - First file shape in angle_145: (49920,)
+2025-08-14 17:51:25,449 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_150
+2025-08-14 17:51:25,450 - nmf_localizer.core.data_processor - INFO - First file shape in angle_150: (49920,)
+
+100%|██████████| 17/17 [00:00<00:00, 141.27it/s]
+2025-08-14 17:51:25,462 - nmf_localizer.core.data_processor - INFO - Raw H shape - linear: torch.Size([1025, 17])
+2025-08-14 17:51:25,462 - nmf_localizer.core.data_processor - INFO - Available angles: [30, 45, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150]
+2025-08-14 17:51:25,463 - nmf_localizer.core.data_processor - INFO - Using angle 90° (index 4) as reference
+2025-08-14 17:51:25,465 - nmf_localizer.core.data_processor - INFO - Applying per-frequency contrast enhancement...
+2025-08-14 17:51:25,503 - nmf_localizer.core.data_processor - INFO - Contrast enhancement: mean range 1.8161 → 3.5202
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - Angles array: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - Preparing speech data...
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - === Speech Data Preparation ===
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 17:51:25,504 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 17:51:25,505 - nmf_localizer.core.data_processor - INFO - First file shape in angle_90: (49920,)
+2025-08-14 17:51:25,505 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 17:51:25,507 - nmf_localizer.core.data_processor - INFO - First real spectrogram shape: (1025, 99)
+2025-08-14 17:51:25,507 - nmf_localizer.core.data_processor - INFO - Time frames: 99, duration: 3.14s
+2025-08-14 17:51:25,511 - nmf_localizer.core.data_processor - INFO - 90° Speaker concatenated shape: (1025, 297)
+2025-08-14 17:51:25,511 - nmf_localizer.core.data_processor - INFO - No separate test data found. Creating test data from speech data directory...
+2025-08-14 17:51:25,511 - nmf_localizer.core.data_processor - INFO - Loading REAL audio test data from: /Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data
+2025-08-14 17:51:25,511 - nmf_localizer.core.data_processor - INFO - Found 17 angle directories
+2025-08-14 17:51:25,524 - nmf_localizer.core.data_processor - INFO - Successfully loaded 17 REAL test examples
+2025-08-14 17:51:25,524 - nmf_localizer.core.data_processor - INFO - Example dimensions: torch.Size([129, 196])
+2025-08-14 17:51:25,524 - nmf_localizer.core.data_processor - INFO - Angle range: 30 - 150
+2025-08-14 17:51:25,534 - nmf_localizer.core.data_processor - INFO - Saved data pack to: results/readme_step2/run_20250814T095123Z/processed_data/data_pack.pth
+2025-08-14 17:51:25,534 - nmf_localizer.core.data_processor - INFO - Dataset processing complete: DataPack(tf_shape=torch.Size([1025, 17]), n_angles=17, n_speakers=1, n_test=17)
+2025-08-14 17:51:25,534 - nmf_localizer.pipeline.full_pipeline - INFO - 
+--- STAGE 2: USM TRAINING ---
+2025-08-14 17:51:25,534 - nmf_localizer.pipeline.full_pipeline - INFO - === USM Training ===
+2025-08-14 17:51:25,534 - nmf_localizer.pipeline.full_pipeline - INFO - Speakers: 1
+2025-08-14 17:51:25,534 - nmf_localizer.pipeline.full_pipeline - INFO - Beta divergence: 0.0
+2025-08-14 17:51:25,534 - nmf_localizer.core.usm_trainer - INFO - Training USM with 1 speakers...
+2025-08-14 17:51:25,534 - nmf_localizer.core.usm_trainer - INFO - Frequency dimension: 1025
+2025-08-14 17:51:25,534 - nmf_localizer.core.usm_trainer - INFO - Atoms per speaker: 50
+
+Training speakers:   0%|          | 0/1 [00:00<?, ?it/s]2025-08-14 17:51:25,534 - nmf_localizer.core.usm_trainer - INFO - Training speaker model: input shape torch.Size([1025, 297])
+2025-08-14 17:51:25,534 - nmf_localizer.core.usm_trainer - INFO - NMF fitting: V shape torch.Size([1025, 297]), n_components 50
+2025-08-14 17:51:25,553 - nmf_localizer.core.usm_trainer - INFO - NMF converged at iteration 1
+2025-08-14 17:51:25,555 - nmf_localizer.core.usm_trainer - INFO - NMF completed: 2 iterations, final loss: 2338746368.000000
+2025-08-14 17:51:25,555 - nmf_localizer.core.usm_trainer - INFO - Speaker 0: W shape torch.Size([1025, 50]), loss 2338746368.000000
+
+Training speakers: 100%|██████████| 1/1 [00:00<00:00, 47.49it/s]
+2025-08-14 17:51:25,557 - nmf_localizer.core.usm_trainer - INFO - USM training complete: 1025 frequencies x 50 atoms
+2025-08-14 17:51:25,557 - nmf_localizer.pipeline.full_pipeline - INFO - USM training complete in 0.0s
+2025-08-14 17:51:25,557 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary shape: torch.Size([1025, 50])
+2025-08-14 17:51:25,558 - nmf_localizer.core.usm_trainer - INFO - USM model saved to results/readme_step2/run_20250814T095123Z/models/usm.pth
+2025-08-14 17:51:25,558 - nmf_localizer.pipeline.full_pipeline - INFO - USM saved to: results/readme_step2/run_20250814T095123Z/models/usm.pth
+2025-08-14 17:51:25,558 - nmf_localizer.pipeline.full_pipeline - INFO - 
+--- STAGE 3: TRANSFER FUNCTION PROCESSING ---
+2025-08-14 17:51:25,558 - nmf_localizer.pipeline.full_pipeline - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 17:51:25,558 - nmf_localizer.core.transfer_functions - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 17:51:25,560 - nmf_localizer.core.transfer_functions - INFO - Loaded transfer functions: H shape torch.Size([65, 17])
+2025-08-14 17:51:25,560 - nmf_localizer.core.transfer_functions - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - No frequency information available, using raw transfer functions
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions loaded: torch.Size([65, 17])
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - 
+--- STAGE 4: LOCALIZER TRAINING ---
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - === Localizer Training ===
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary: torch.Size([1025, 50])
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions: torch.Size([65, 17])
+2025-08-14 17:51:25,560 - nmf_localizer.pipeline.full_pipeline - INFO - Angles: torch.Size([17])
+2025-08-14 17:51:25,560 - nmf_localizer.core.localizer - INFO - Loaded source dictionary W: torch.Size([1025, 50])
+2025-08-14 17:51:25,560 - nmf_localizer.core.localizer - INFO - Updated n_freq=1025, n_components=50
+2025-08-14 17:51:25,561 - nmf_localizer.pipeline.full_pipeline - ERROR - Experiment failed: H frequency dimension 65 doesn't match W frequency dimension 1025
+Traceback (most recent call last):
+  File "<string>", line 17, in <module>
+  File "/Users/frankshi/nmf-sound-localizer/nmf_localizer/pipeline/full_pipeline.py", line 454, in run_full_experiment
+    self.train_localizer()
+  File "/Users/frankshi/nmf-sound-localizer/nmf_localizer/pipeline/full_pipeline.py", line 262, in train_localizer
+    self.localizer.load_transfer_functions(H, angle_array)
+  File "/Users/frankshi/nmf-sound-localizer/nmf_localizer/core/localizer.py", line 82, in load_transfer_functions
+    raise ValueError(f"H frequency dimension {H.shape[0]} doesn't match W frequency dimension {self.n_freq}")
+ValueError: H frequency dimension 65 doesn't match W frequency dimension 1025

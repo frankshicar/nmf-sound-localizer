@@ -1,0 +1,95 @@
+2025-08-14 18:14:12,788 - nmf_localizer.pipeline.full_pipeline - INFO - NMF Localization Pipeline initialized
+2025-08-14 18:14:12,788 - nmf_localizer.pipeline.full_pipeline - INFO - Device: cpu
+2025-08-14 18:14:12,788 - nmf_localizer.pipeline.full_pipeline - INFO - Beta: 0.0
+2025-08-14 18:14:12,788 - nmf_localizer.core.transfer_functions - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 18:14:12,796 - nmf_localizer.core.transfer_functions - INFO - Loaded transfer functions: H shape torch.Size([65, 17])
+2025-08-14 18:14:12,797 - nmf_localizer.core.transfer_functions - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 18:14:12,797 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 18:14:12,797 - nmf_localizer.core.data_processor - INFO - === Speech Data Preparation ===
+2025-08-14 18:14:12,797 - nmf_localizer.core.data_processor - INFO - Using only 90-degree data (angle_90) for USM training
+2025-08-14 18:14:12,797 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 18:14:12,798 - nmf_localizer.core.data_processor - INFO - First file shape in angle_90: (49920,)
+2025-08-14 18:14:12,800 - nmf_localizer.core.data_processor - INFO - Loading 3 files from angle_90
+2025-08-14 18:14:12,802 - nmf_localizer.core.data_processor - INFO - First real spectrogram shape: (1025, 99)
+2025-08-14 18:14:12,802 - nmf_localizer.core.data_processor - INFO - Time frames: 99, duration: 3.14s
+2025-08-14 18:14:12,808 - nmf_localizer.core.data_processor - INFO - 90° Speaker concatenated shape: (65, 297)
+2025-08-14 18:14:12,809 - nmf_localizer.core.data_processor - INFO - Loading REAL audio test data from: /Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data
+2025-08-14 18:14:12,809 - nmf_localizer.core.data_processor - INFO - Found 17 angle directories
+2025-08-14 18:14:12,838 - nmf_localizer.core.data_processor - INFO - Successfully loaded 17 REAL test examples
+2025-08-14 18:14:12,838 - nmf_localizer.core.data_processor - INFO - Example dimensions: torch.Size([129, 196])
+2025-08-14 18:14:12,838 - nmf_localizer.core.data_processor - INFO - Angle range: 30 - 150
+2025-08-14 18:14:12,838 - nmf_localizer.pipeline.full_pipeline - INFO - === USM Training ===
+2025-08-14 18:14:12,838 - nmf_localizer.pipeline.full_pipeline - INFO - Speakers: 1
+2025-08-14 18:14:12,838 - nmf_localizer.pipeline.full_pipeline - INFO - Beta divergence: 0.0
+2025-08-14 18:14:12,838 - nmf_localizer.core.usm_trainer - INFO - Training USM with 1 speakers...
+2025-08-14 18:14:12,838 - nmf_localizer.core.usm_trainer - INFO - Frequency dimension: 65
+2025-08-14 18:14:12,838 - nmf_localizer.core.usm_trainer - INFO - Atoms per speaker: 50
+
+Training speakers:   0%|          | 0/1 [00:00<?, ?it/s]2025-08-14 18:14:12,855 - nmf_localizer.core.usm_trainer - INFO - Training speaker model: input shape torch.Size([65, 297])
+2025-08-14 18:14:12,855 - nmf_localizer.core.usm_trainer - INFO - NMF fitting: V shape torch.Size([65, 297]), n_components 50
+2025-08-14 18:14:12,878 - nmf_localizer.core.usm_trainer - INFO - NMF converged at iteration 18
+2025-08-14 18:14:12,880 - nmf_localizer.core.usm_trainer - INFO - NMF completed: 19 iterations, final loss: 1249978496.000000
+2025-08-14 18:14:12,880 - nmf_localizer.core.usm_trainer - INFO - Speaker 0: W shape torch.Size([65, 50]), loss 1249978496.000000
+
+Training speakers: 100%|██████████| 1/1 [00:00<00:00, 39.10it/s]
+2025-08-14 18:14:12,881 - nmf_localizer.core.usm_trainer - INFO - USM training complete: 65 frequencies x 50 atoms
+2025-08-14 18:14:12,881 - nmf_localizer.pipeline.full_pipeline - INFO - USM training complete in 0.0s
+2025-08-14 18:14:12,881 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary shape: torch.Size([65, 50])
+2025-08-14 18:14:12,881 - nmf_localizer.pipeline.full_pipeline - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 18:14:12,881 - nmf_localizer.core.transfer_functions - INFO - Loading transfer functions from: tf_noise.pth
+2025-08-14 18:14:12,882 - nmf_localizer.core.transfer_functions - INFO - Loaded transfer functions: H shape torch.Size([65, 17])
+2025-08-14 18:14:12,882 - nmf_localizer.core.transfer_functions - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - No frequency information available, using raw transfer functions
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions loaded: torch.Size([65, 17])
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - === Localizer Training ===
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - USM dictionary: torch.Size([65, 50])
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - Transfer functions: torch.Size([65, 17])
+2025-08-14 18:14:12,882 - nmf_localizer.pipeline.full_pipeline - INFO - Angles: torch.Size([17])
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - Loaded source dictionary W: torch.Size([65, 50])
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - Updated n_freq=65, n_components=50
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - Loaded transfer functions H: torch.Size([65, 17])
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - Updated n_directions=17
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - Loaded actual angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - === Constructing Mixing Matrix A ===
+2025-08-14 18:14:12,882 - nmf_localizer.core.localizer - INFO - W shape: torch.Size([65, 50]), H shape: torch.Size([65, 17])
+2025-08-14 18:14:12,885 - nmf_localizer.core.localizer - INFO - H_d_diag shape: torch.Size([65, 65])
+2025-08-14 18:14:12,885 - nmf_localizer.core.localizer - INFO - A_d (block 0) shape: torch.Size([65, 50])
+2025-08-14 18:14:12,886 - nmf_localizer.core.localizer - INFO - Final A matrix shape: torch.Size([65, 850]) (expected: 65 x 850)
+2025-08-14 18:14:12,886 - nmf_localizer.pipeline.full_pipeline - INFO - Localizer training complete
+2025-08-14 18:14:12,886 - nmf_localizer.pipeline.full_pipeline - INFO - Mixing matrix A: torch.Size([65, 850])
+2025-08-14 18:14:12,886 - nmf_localizer.pipeline.full_pipeline - INFO - === Evaluation ===
+2025-08-14 18:14:12,886 - nmf_localizer.pipeline.full_pipeline - INFO - Test examples: 17
+2025-08-14 18:14:12,886 - nmf_localizer.pipeline.full_pipeline - INFO - Target sources: 1
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - INFO - Evaluating localization performance on 17 examples
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - INFO - Target sources: 1
+
+Evaluating:   0%|          | 0/17 [00:00<?, ?it/s]2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 0: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 1: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 2: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 3: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,886 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 4: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 5: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 6: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 7: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 8: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 9: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 10: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 11: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 12: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 13: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 14: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 15: Expected 65 frequency bins, got 129
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - WARNING - Failed to evaluate example 16: Expected 65 frequency bins, got 129
+
+Evaluating: 100%|██████████| 17/17 [00:00<00:00, 54181.74it/s]
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - === Evaluation Results ===
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Overall accuracy: 0.0%
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Mean error: inf°
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Per-source accuracy: 0.0%
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Success rate: 0.0%
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Mean processing time: 0.0ms
+2025-08-14 18:14:12,887 - nmf_localizer.core.evaluator - INFO - Evaluation results saved to: results/readme_step2/run_20250814T101410Z/evaluation/evaluation_results.pth
+2025-08-14 18:14:12,887 - nmf_localizer.pipeline.full_pipeline - INFO - Results saved to: results/readme_step2/run_20250814T101410Z/evaluation
+JSON_RESULT_START
+{"accuracy": 0.0, "mean_error": Infinity, "median_error": Infinity, "std_error": 0.0, "per_source_accuracy": 0.0, "mean_processing_time": 0.0, "total_processing_time": 0, "n_evaluated": 0, "n_failed": 17, "n_total": 17, "success_rate": 0.0, "per_angle_analysis": {}, "failed_examples": [{"index": 0, "error": "Expected 65 frequency bins, got 129", "true_directions": [100]}, {"index": 1, "error": "Expected 65 frequency bins, got 129", "true_directions": [105]}, {"index": 2, "error": "Expected 65 frequency bins, got 129", "true_directions": [110]}, {"index": 3, "error": "Expected 65 frequency bins, got 129", "true_directions": [115]}, {"index": 4, "error": "Expected 65 frequency bins, got 129", "true_directions": [120]}, {"index": 5, "error": "Expected 65 frequency bins, got 129", "true_directions": [125]}, {"index": 6, "error": "Expected 65 frequency bins, got 129", "true_directions": [130]}, {"index": 7, "error": "Expected 65 frequency bins, got 129", "true_directions": [135]}, {"index": 8, "error": "Expected 65 frequency bins, got 129", "true_directions": [140]}, {"index": 9, "error": "Expected 65 frequency bins, got 129", "true_directions": [145]}, {"index": 10, "error": "Expected 65 frequency bins, got 129", "true_directions": [150]}, {"index": 11, "error": "Expected 65 frequency bins, got 129", "true_directions": [30]}, {"index": 12, "error": "Expected 65 frequency bins, got 129", "true_directions": [45]}, {"index": 13, "error": "Expected 65 frequency bins, got 129", "true_directions": [80]}, {"index": 14, "error": "Expected 65 frequency bins, got 129", "true_directions": [85]}, {"index": 15, "error": "Expected 65 frequency bins, got 129", "true_directions": [90]}, {"index": 16, "error": "Expected 65 frequency bins, got 129", "true_directions": [95]}], "tolerance_degrees": 5.0, "n_sources": 1}
+JSON_RESULT_END

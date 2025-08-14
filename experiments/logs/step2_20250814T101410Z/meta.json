@@ -1,0 +1,11 @@
+{
+  "timestamp_utc": "20250814T101410Z",
+  "tf_path": "/Users/frankshi/nmf-sound-localizer/tf_noise.pth",
+  "speech_data_root": "/Users/frankshi/nmf-sound-localizer/test_nmf_output/white_noise_box_data",
+  "output_dir": "/Users/frankshi/nmf-sound-localizer/results/readme_step2/run_20250814T101410Z",
+  "n_sources": 1,
+  "tolerance_degrees": 5.0,
+  "n_test_examples": 100,
+  "device": "cpu",
+  "return_code": 0
+}

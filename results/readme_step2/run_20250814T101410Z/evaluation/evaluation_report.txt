@@ -1,0 +1,20 @@
+============================================================
+NMF LOCALIZATION EVALUATION REPORT
+============================================================
+
+--- OVERALL PERFORMANCE ---
+Accuracy: 0.0%
+Mean Error: inf°
+Median Error: inf°
+Per-Source Accuracy: 0.0%
+
+--- PROCESSING PERFORMANCE ---
+Mean Processing Time: 0.0ms
+Success Rate: 0.0%
+Examples Evaluated: 0
+
+--- CONFIGURATION ---
+Tolerance: 5.0°
+Sources: 1
+
+============================================================

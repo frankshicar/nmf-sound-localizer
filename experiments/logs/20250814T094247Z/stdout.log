@@ -1,0 +1,106 @@
+2025-08-14 17:42:48,774 - __main__ - INFO - ============================================================
+2025-08-14 17:42:48,774 - __main__ - INFO - TRANSFER FUNCTION ESTIMATION FROM NOISE DATA
+2025-08-14 17:42:48,774 - __main__ - INFO - ============================================================
+2025-08-14 17:42:48,774 - __main__ - INFO - Input directory: test_boy2_output/boy2_speech_box_data
+2025-08-14 17:42:48,774 - __main__ - INFO - Output path: tf_noise.pth
+2025-08-14 17:42:48,774 - __main__ - INFO - Method: improved
+2025-08-14 17:42:48,774 - __main__ - INFO - Frequency range: 500.0-1500.0 Hz
+2025-08-14 17:42:48,774 - __main__ - INFO - Files per angle: 100
+2025-08-14 17:42:48,774 - __main__ - INFO - Reference angle: 90.0°
+2025-08-14 17:42:48,774 - __main__ - INFO - Starting transfer function estimation...
+2025-08-14 17:42:48,774 - nmf_localizer.core.data_processor - INFO - Found 17 angle folders
+2025-08-14 17:42:48,776 - nmf_localizer.core.data_processor - INFO - Sample data shape: (96000,)
+2025-08-14 17:42:48,776 - nmf_localizer.core.data_processor - INFO - Number of angle folders: 17
+2025-08-14 17:42:48,776 - nmf_localizer.core.data_processor - INFO - Estimating transfer functions using improved method...
+2025-08-14 17:42:48,776 - nmf_localizer.core.data_processor - INFO - Expected freq bins: 1025
+
+  0%|          | 0/17 [00:00<?, ?it/s]2025-08-14 17:42:48,790 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_30
+2025-08-14 17:42:48,791 - nmf_localizer.core.data_processor - INFO - First file shape in angle_30: (96000,)
+2025-08-14 17:42:48,844 - nmf_localizer.core.data_processor - INFO - Frequency array shape: 1025, range: 0.0 - 8000.0 Hz
+2025-08-14 17:42:48,844 - nmf_localizer.core.data_processor - INFO - Magnitude response shape for angle 0: 1025
+
+  6%|▌         | 1/17 [00:00<00:06,  2.53it/s]2025-08-14 17:42:49,185 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_45
+2025-08-14 17:42:49,186 - nmf_localizer.core.data_processor - INFO - First file shape in angle_45: (96000,)
+
+ 12%|█▏        | 2/17 [00:00<00:05,  2.66it/s]2025-08-14 17:42:49,546 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_80
+2025-08-14 17:42:49,547 - nmf_localizer.core.data_processor - INFO - First file shape in angle_80: (96000,)
+
+ 18%|█▊        | 3/17 [00:01<00:05,  2.75it/s]2025-08-14 17:42:49,896 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_85
+2025-08-14 17:42:49,897 - nmf_localizer.core.data_processor - INFO - First file shape in angle_85: (96000,)
+
+ 24%|██▎       | 4/17 [00:01<00:04,  2.79it/s]2025-08-14 17:42:50,245 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_90
+2025-08-14 17:42:50,247 - nmf_localizer.core.data_processor - INFO - First file shape in angle_90: (96000,)
+
+ 29%|██▉       | 5/17 [00:01<00:04,  2.86it/s]2025-08-14 17:42:50,579 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_95
+2025-08-14 17:42:50,581 - nmf_localizer.core.data_processor - INFO - First file shape in angle_95: (96000,)
+
+ 35%|███▌      | 6/17 [00:02<00:03,  2.87it/s]2025-08-14 17:42:50,925 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_100
+2025-08-14 17:42:50,927 - nmf_localizer.core.data_processor - INFO - First file shape in angle_100: (96000,)
+
+ 41%|████      | 7/17 [00:02<00:03,  2.84it/s]2025-08-14 17:42:51,284 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_105
+2025-08-14 17:42:51,286 - nmf_localizer.core.data_processor - INFO - First file shape in angle_105: (96000,)
+
+ 47%|████▋     | 8/17 [00:02<00:03,  2.86it/s]2025-08-14 17:42:51,631 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_110
+2025-08-14 17:42:51,633 - nmf_localizer.core.data_processor - INFO - First file shape in angle_110: (96000,)
+
+ 53%|█████▎    | 9/17 [00:03<00:02,  2.85it/s]2025-08-14 17:42:51,985 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_115
+2025-08-14 17:42:51,987 - nmf_localizer.core.data_processor - INFO - First file shape in angle_115: (96000,)
+
+ 59%|█████▉    | 10/17 [00:03<00:02,  2.80it/s]2025-08-14 17:42:52,354 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_120
+2025-08-14 17:42:52,355 - nmf_localizer.core.data_processor - INFO - First file shape in angle_120: (96000,)
+
+ 65%|██████▍   | 11/17 [00:03<00:02,  2.88it/s]2025-08-14 17:42:52,680 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_125
+2025-08-14 17:42:52,682 - nmf_localizer.core.data_processor - INFO - First file shape in angle_125: (96000,)
+
+ 71%|███████   | 12/17 [00:04<00:01,  2.91it/s]2025-08-14 17:42:53,017 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_130
+2025-08-14 17:42:53,018 - nmf_localizer.core.data_processor - INFO - First file shape in angle_130: (96000,)
+
+ 76%|███████▋  | 13/17 [00:04<00:01,  2.93it/s]2025-08-14 17:42:53,351 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_135
+2025-08-14 17:42:53,353 - nmf_localizer.core.data_processor - INFO - First file shape in angle_135: (96000,)
+
+ 82%|████████▏ | 14/17 [00:04<00:01,  2.99it/s]2025-08-14 17:42:53,669 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_140
+2025-08-14 17:42:53,671 - nmf_localizer.core.data_processor - INFO - First file shape in angle_140: (96000,)
+
+ 88%|████████▊ | 15/17 [00:05<00:00,  2.99it/s]2025-08-14 17:42:54,005 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_145
+2025-08-14 17:42:54,006 - nmf_localizer.core.data_processor - INFO - First file shape in angle_145: (96000,)
+
+ 94%|█████████▍| 16/17 [00:05<00:00,  2.97it/s]2025-08-14 17:42:54,348 - nmf_localizer.core.data_processor - INFO - Loading 100 files from angle_150
+2025-08-14 17:42:54,350 - nmf_localizer.core.data_processor - INFO - First file shape in angle_150: (96000,)
+
+100%|██████████| 17/17 [00:05<00:00,  2.99it/s]
+100%|██████████| 17/17 [00:05<00:00,  2.89it/s]
+2025-08-14 17:42:54,676 - nmf_localizer.core.data_processor - INFO - Raw H shape - linear: torch.Size([1025, 17])
+2025-08-14 17:42:54,677 - nmf_localizer.core.data_processor - INFO - Available angles: [30, 45, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150]
+2025-08-14 17:42:54,677 - nmf_localizer.core.data_processor - INFO - Using angle 90° (index 4) as reference
+2025-08-14 17:42:54,677 - nmf_localizer.core.data_processor - INFO - Applying per-frequency contrast enhancement...
+2025-08-14 17:42:54,699 - nmf_localizer.core.data_processor - INFO - Contrast enhancement: mean range 1.1607 → 2.3002
+2025-08-14 17:42:54,699 - nmf_localizer.core.data_processor - INFO - Applied 500.0-1500.0Hz band limit: 129 freq bins
+2025-08-14 17:42:54,699 - nmf_localizer.core.data_processor - INFO - Angles array: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 17:42:54,701 - __main__ - INFO - Raw transfer functions estimated: torch.Size([129, 17])
+2025-08-14 17:42:54,701 - __main__ - INFO - Angles: [30.0, 45.0, 80.0, 85.0, 90.0, 95.0, 100.0, 105.0, 110.0, 115.0, 120.0, 125.0, 130.0, 135.0, 140.0, 145.0, 150.0]
+2025-08-14 17:42:54,701 - __main__ - INFO - Applying transfer function processing pipeline...
+2025-08-14 17:42:54,701 - nmf_localizer.core.transfer_functions - INFO - Applied frequency limit 500.0-1500.0Hz: 129 → 65 freq bins
+2025-08-14 17:42:54,701 - nmf_localizer.core.transfer_functions - INFO - Actual frequency range: 500.0 - 1500.0 Hz
+2025-08-14 17:42:54,701 - nmf_localizer.core.transfer_functions - INFO - Applied reference normalization using direction 4
+2025-08-14 17:42:54,702 - nmf_localizer.core.transfer_functions - INFO - Contrast enhancement: mean range 2.6381 → 5.1042 (factor: 1.93)
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO - Transfer function separability:
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO -   Mean correlation: 0.812
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO -   Condition number: 77.926
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO -   Mean freq range: 5.104
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO - Transfer function processing complete:
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO -   Shape: torch.Size([129, 17]) → torch.Size([65, 17])
+2025-08-14 17:42:54,703 - nmf_localizer.core.transfer_functions - INFO -   Steps: frequency_limiting, reference_normalization, contrast_enhancement
+2025-08-14 17:42:54,703 - __main__ - INFO - Saving transfer functions to: tf_noise.pth
+2025-08-14 17:42:54,705 - nmf_localizer.core.transfer_functions - INFO - Saved transfer functions to: tf_noise.pth
+2025-08-14 17:42:54,705 - __main__ - INFO - ============================================================
+2025-08-14 17:42:54,705 - __main__ - INFO - TRANSFER FUNCTION ESTIMATION COMPLETE
+2025-08-14 17:42:54,705 - __main__ - INFO - ============================================================
+2025-08-14 17:42:54,705 - __main__ - INFO - Final shape: torch.Size([65, 17])
+2025-08-14 17:42:54,705 - __main__ - INFO - Number of directions: 17
+2025-08-14 17:42:54,705 - __main__ - INFO - Angle range: 30.0° - 150.0°
+2025-08-14 17:42:54,705 - __main__ - INFO - Mean correlation: 0.812
+2025-08-14 17:42:54,705 - __main__ - INFO - Condition number: 77.93
+2025-08-14 17:42:54,705 - __main__ - INFO - Transfer functions saved to: tf_noise.pth
+2025-08-14 17:42:54,705 - __main__ - INFO - 
+You can now use these transfer functions in experiments:
+2025-08-14 17:42:54,705 - __main__ - INFO -   pipeline.run_full_experiment(tf_path='tf_noise.pth', speech_data_root='...', ...)

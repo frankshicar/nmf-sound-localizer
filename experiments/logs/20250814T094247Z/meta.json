@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "20250814T094247Z",
+  "command": [
+    "/Users/frankshi/anaconda3/bin/python3",
+    "scripts/estimate_transfer_functions.py",
+    "test_boy2_output/boy2_speech_box_data",
+    "--output",
+    "tf_noise.pth",
+    "--method",
+    "improved",
+    "--freq-min",
+    "500",
+    "--freq-max",
+    "1500",
+    "--files-per-angle",
+    "100"
+  ],
+  "input_dir": "test_boy2_output/boy2_speech_box_data",
+  "output": "tf_noise.pth",
+  "method": "improved",
+  "freq_min": 500,
+  "freq_max": 1500,
+  "files_per_angle": 100,
+  "duration_seconds": 7,
+  "return_code": 0,
+  "env_overrides": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  }
+}
